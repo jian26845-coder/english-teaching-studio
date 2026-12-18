@@ -118,7 +118,94 @@ function showPage(page,el){
 }
 function renderPage(){
  const area=document.getElementById('content');
+ window.previewAssessmentImages=previewAssessmentImages;
+window.saveAssessment=saveAssessment;
  if(currentPage==='学生管理'){renderStudents();return}
+function renderAssessment(){
+ const area=document.getElementById('content');
+ const records=JSON.parse(localStorage.getItem('ets_assessments_v1')||'[]');
+ area.innerHTML=`
+ <div class="section-head">
+  <h3>入学测评中心</h3>
+  <span class="muted">ASSESSMENT CENTER</span>
+ </div>
+ <div class="card" style="margin-bottom:18px">
+  <h3>📋 创建新的入学测评</h3>
+  <p class="muted">上传学生入门测试卷，建立个人学习诊断记录。</p>
+  <form id="assessmentForm" onsubmit="saveAssessment(event)">
+   <div class="form-grid">
+    <div class="field">
+     <label>选择学生 *</label>
+     <select id="aStudent" required>
+      <option value="">请选择学生</option>
+      ${students.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)} · ${escapeHTML(s.grade)}</option>`).join('')}
+     </select>
+    </div>
+    <div class="field">
+     <label>测评日期</label>
+     <input type="date" id="aDate" value="${new Date().toISOString().slice(0,10)}">
+    </div>
+    <div class="field full">
+     <label>上传入门测图片（支持多张）</label>
+     <input type="file" id="aImages" accept="image/*" multiple onchange="previewAssessmentImages(event)">
+     <p class="muted">支持 JPG、PNG 等常见图片格式。</p>
+    </div>
+    <div class="field full">
+     <div id="imagePreview" class="muted">暂未选择图片</div>
+    </div>
+    <div class="field full">
+     <label>测评备注</label>
+     <textarea id="aNote" rows="3" placeholder="例如：初二英语入学摸底测试"></textarea>
+    </div>
+   </div>
+   <div class="modal-actions">
+    <button class="btn" type="submit">保存测评记录</button>
+   </div>
+  </form>
+ </div>
+ <div class="section-head"><h3>历史测评记录</h3><span class="muted">共 ${records.length} 条</span></div>
+ <div class="table-wrap">
+  ${records.length?`<table><thead><tr><th>学生</th><th>日期</th><th>图片数量</th><th>备注</th></tr></thead><tbody>
+  ${records.map(r=>`<tr><td>${escapeHTML(r.student)}</td><td>${escapeHTML(r.date)}</td><td>${r.imageCount}</td><td>${escapeHTML(r.note||'无')}</td></tr>`).join('')}
+  </tbody></table>`:'<div class="empty">还没有测评记录，创建第一份测评吧。</div>'}
+ </div>
+ <p class="muted">当前版本支持图片上传预览和测评记录保存，AI自动识别与诊断将在后续接入。</p>
+ `;
+}
+function previewAssessmentImages(event){
+ const files=Array.from(event.target.files||[]);
+ const preview=document.getElementById('imagePreview');
+ if(!files.length){preview.textContent='暂未选择图片';return}
+ preview.innerHTML='';
+ files.forEach(file=>{
+  if(!file.type.startsWith('image/'))return;
+  const img=document.createElement('img');
+  img.src=URL.createObjectURL(file);
+  img.style.cssText='width:110px;height:130px;object-fit:cover;border-radius:9px;margin:5px;border:1px solid #e8eef6';
+  img.alt=file.name;
+  preview.appendChild(img);
+ });
+}
+function saveAssessment(event){
+ event.preventDefault();
+ const studentId=document.getElementById('aStudent').value;
+ const student=students.find(s=>s.id===studentId);
+ if(!student){alert('请先选择学生');return}
+ const files=document.getElementById('aImages').files;
+ const records=JSON.parse(localStorage.getItem('ets_assessments_v1')||'[]');
+ records.unshift({
+  id:String(Date.now()),
+  student:student.name,
+  studentId:student.id,
+  date:document.getElementById('aDate').value,
+  imageCount:files.length,
+  note:document.getElementById('aNote').value.trim()
+ });
+ localStorage.setItem('ets_assessments_v1',JSON.stringify(records));
+ alert('测评记录保存成功！');
+ renderAssessment();
+}
+if(currentPage==='入学测评'){renderAssessment();return}
  if(currentPage==='工作台总览'){
  area.innerHTML=`
  <section class="welcome"><h2>让英语教学更精准、更高效 ✨</h2><p>欢迎来到你的专属英语教学工作台。今天也一起进步吧！</p></section>
