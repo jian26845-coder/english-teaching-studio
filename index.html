@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Teaching Studio</title>
+<style>
+:root{--blue:#2878ee;--deep:#1554b8;--pale:#edf5ff;--ink:#20304a;--muted:#8492a8;--line:#e8eef6}
+*{box-sizing:border-box}
+body{margin:0;background:#f5f8fd;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 30px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#398cff,#1554c8);color:white;display:grid;place-items:center;font-size:22px;font-weight:800}
+.brand strong{font-size:15px;display:block}.brand small{font-size:11px;color:var(--muted)}
+.nav-title{font-size:11px;color:#a1adbf;padding:13px 12px 8px;letter-spacing:1px}
+.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;color:#66758b;font-size:14px;margin:3px 0;cursor:pointer}
+.nav:hover,.nav.active{background:var(--pale);color:var(--blue);font-weight:650}
+.nav span{font-size:18px;width:22px;text-align:center}
+.sidebar-bottom{margin-top:45px;background:#f1f6ff;padding:15px;border-radius:13px;font-size:12px;color:#6b7b94;line-height:1.7}
+.main{flex:1;min-width:0;padding:30px 38px;max-width:1600px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
+.top small{color:var(--muted)}h1{font-size:25px;margin:5px 0 0}
+.avatar{width:40px;height:40px;border-radius:50%;background:#dceaff;color:#236bd4;display:grid;place-items:center;font-weight:700}
+.welcome{background:linear-gradient(110deg,#2479ed,#5ba7ff);border-radius:19px;padding:27px 30px;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
+.welcome h2{font-size:22px;margin:0 0 9px}.welcome p{margin:0;color:#e5f1ff;font-size:13px}
+.welcome-mark{font-size:65px;opacity:.85}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
+.section-head h3{margin:0;font-size:17px}.section-head small{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;color:#78869b;font-size:12px}
+.stat-icon{width:35px;height:35px;border-radius:11px;background:#edf5ff;display:grid;place-items:center;font-size:18px}
+.stat-number{font-size:27px;font-weight:750;margin:13px 0 3px}.stat-note{font-size:11px;color:#9aa6b7}
+.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.quick{border:1px solid var(--line);border-radius:13px;padding:17px 12px;cursor:pointer;background:white;text-align:left;color:var(--ink)}
+.quick:hover{border-color:#8bbaff;background:#f8fbff;transform:translateY(-2px)}
+.quick b{display:block;font-size:13px;margin:10px 0 5px}.quick small{font-size:11px;color:var(--muted)}
+.quick .qicon{font-size:23px}
+.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f3f8;font-size:13px}
+.task:last-child{border:0}.dot{width:9px;height:9px;background:#4c96f5;border-radius:50%;flex-shrink:0}
+.task small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
+.tag{margin-left:auto;padding:4px 8px;background:#edf5ff;color:#3678d7;border-radius:7px;font-size:10px;white-space:nowrap}
+.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#98a4b5;font-weight:500;padding:12px 8px;border-bottom:1px solid var(--line)}.table td{padding:14px 8px;border-bottom:1px solid #f1f4f8}.status{color:#248c69;background:#e9f8f1;padding:4px 8px;border-radius:7px}
+.footer{text-align:center;color:#a5afbd;font-size:11px;padding:30px 0}
+.mobile-menu{display:none}
+@media(max-width:900px){.sidebar{width:205px}.main{padding:25px 22px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:12px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 5px 10px}.sidebar .nav-title,.sidebar-bottom{display:none}.sidebar nav{display:flex;overflow-x:auto;gap:4px}.nav{white-space:nowrap;padding:9px;font-size:12px}.nav span{font-size:15px}.main{padding:20px 15px}.top{margin-bottom:18px}.welcome{padding:22px}.welcome-mark{font-size:43px}.welcome h2{font-size:19px}.content-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">E</div><div><strong>English Teaching</strong><small>STUDIO · 教学智能工作台</small></div></div>
+  <div class="nav-title">工作空间 WORKSPACE</div>
+  <nav>
+    <div class="nav active" onclick="showPage('工作台总览',this)"><span>⌂</span>工作台总览</div>
+    <div class="nav" onclick="showPage('学生管理',this)"><span>♙</span>学生管理</div>
+    <div class="nav" onclick="showPage('入学测评',this)"><span>▤</span>入学测评</div>
+    <div class="nav" onclick="showPage('学情分析',this)"><span>◉</span>学情分析</div>
+    <div class="nav" onclick="showPage('AI专项练习',this)"><span>✧</span>AI专项练习</div>
+    <div class="nav" onclick="showPage('错题与知识库',this)"><span>▧</span>错题与知识库</div>
+    <div class="nav" onclick="showPage('教学计划',this)"><span>▦</span>教学计划</div>
+    <div class="nav" onclick="showPage('家长反馈中心',this)"><span>♡</span>家长反馈中心</div>
+  </nav>
+  <div class="nav-title">个人设置</div>
+  <div class="nav" onclick="showPage('系统设置',this)"><span>⚙</span>系统设置</div>
+  <div class="sidebar-bottom">💡 <b>教学灵感随身记</b><br>让每一次诊断更精准，让每一份努力都被看见。</div>
+</aside>
+<main class="main">
+  <header class="top"><div><small>MONDAY · YOUR TEACHING SPACE</small><h1 id="pageTitle">工作台总览</h1></div><div class="avatar">T</div></header>
+  <section class="welcome"><div><h2>让英语教学更精准、更高效 ✨</h2><p>欢迎来到你的专属英语教学工作台。今天也一起进步吧！</p></div><div class="welcome-mark">📚</div></section>
+  <div class="section-head"><h3>教学数据概览</h3><small>演示数据 · 后续可接入真实数据</small></div>
+  <section class="stats">
+    <div class="card"><div class="stat-top">在读学生 <span class="stat-icon">👩‍🎓</span></div><div class="stat-number">12</div><div class="stat-note">持续陪伴每一位学生</div></div>
+    <div class="card"><div class="stat-top">本月测评 <span class="stat-icon">📝</span></div><div class="stat-number">08</div><div class="stat-note">记录阶段学习表现</div></div>
+    <div class="card"><div class="stat-top">待整理错题 <span class="stat-icon">📌</span></div><div class="stat-number">36</div><div class="stat-note">让薄弱知识点清晰可见</div></div>
+    <div class="card"><div class="stat-top">待发送反馈 <span class="stat-icon">💌</span></div><div class="stat-number">03</div><div class="stat-note">及时向家长同步学习情况</div></div>
+  </section>
+  <div class="section-head"><h3>常用教学工具</h3><small>QUICK ACCESS</small></div>
+  <section class="quick-grid">
+    <button class="quick" onclick="showPage('学生管理')"><span class="qicon">👥</span><b>学生档案</b><small>查看与管理学生信息</small></button>
+    <button class="quick" onclick="showPage('入学测评')"><span class="qicon">📋</span><b>测评分析</b><small>记录测评与能力诊断</small></button>
+    <button class="quick" onclick="showPage('AI专项练习')"><span class="qicon">✨</span><b>AI专项练习</b><small>生成个性化训练内容</small></button>
+    <button class="quick" onclick="showPage('错题与知识库')"><span class="qicon">📚</span><b>错题知识库</b><small>整理错题与重点句型</small></button>
+    <button class="quick" onclick="showPage('教学计划')"><span class="qicon">🗓️</span><b>教学计划</b><small>安排课程与学习目标</small></button>
+    <button class="quick" onclick="showPage('家长反馈中心')"><span class="qicon">💬</span><b>家长反馈</b><small>生成阶段学习报告</small></button>
+  </section>
+  <div class="section-head"><h3>近期教学动态</h3><small>RECENT ACTIVITY</small></div>
+  <section class="content-grid">
+    <div class="card">
+      <div class="task"><span class="dot"></span><div>完成一份阶段测评分析<small>示例学生 · 初中英语</small></div><span class="tag">已完成</span></div>
+      <div class="task"><span class="dot"></span><div>整理高频语法错题<small>时态与宾语从句</small></div><span class="tag">待整理</span></div>
+      <div class="task"><span class="dot"></span><div>准备本周阅读专项练习<small>阅读理解 · 细节题</small></div><span class="tag">计划中</span></div>
+    </div>
+    <div class="card"><b style="font-size:14px">今日教学提醒</b><div class="task"><span class="dot"></span><div>复习上周重点句型<small>巩固表达与灵活运用</small></div></div><div class="task"><span class="dot"></span><div>更新学生学习记录<small>保持成长轨迹完整</small></div></div></div>
+  </section>
+  <div class="section-head"><h3>学生学习记录（演示）</h3><small>STUDENT OVERVIEW</small></div>
+  <div class="card" style="overflow-x:auto"><table class="table"><thead><tr><th>学生</th><th>年级</th><th>近期重点</th><th>学习状态</th></tr></thead><tbody><tr><td>学生 A</td><td>初二</td><td>阅读理解</td><td><span class="status">学习中</span></td></tr><tr><td>学生 B</td><td>初三</td><td>语法与写作</td><td><span class="status">学习中</span></td></tr><tr><td>学生 C</td><td>高一</td><td>词汇积累</td><td><span class="status">学习中</span></td></tr></tbody></table></div>
+  <div class="footer">ENGLISH TEACHING STUDIO · 让教学有迹可循，让成长看得见</div>
+</main>
+</div>
+<script>
+function showPage(name,el){
+ document.getElementById('pageTitle').textContent=name;
+ document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+ if(el)el.classList.add('active');
+ else document.querySelectorAll('.nav').forEach(n=>{if(n.textContent.trim()===name)n.classList.add('active')});
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
