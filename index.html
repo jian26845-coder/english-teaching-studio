@@ -3,113 +3,190 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Teaching Studio</title>
 <style>
-:root{--blue:#2878ee;--deep:#1554b8;--pale:#edf5ff;--ink:#20304a;--muted:#8492a8;--line:#e8eef6}
+:root{--blue:#2878ee;--pale:#edf5ff;--ink:#20304a;--muted:#8492a8;--line:#e8eef6}
 *{box-sizing:border-box}
 body{margin:0;background:#f5f8fd;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
 .layout{display:flex;min-height:100vh}
-.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:25px 17px;flex-shrink:0}
-.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 30px}
-.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#398cff,#1554c8);color:white;display:grid;place-items:center;font-size:22px;font-weight:800}
-.brand strong{font-size:15px;display:block}.brand small{font-size:11px;color:var(--muted)}
-.nav-title{font-size:11px;color:#a1adbf;padding:13px 12px 8px;letter-spacing:1px}
-.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:11px;color:#66758b;font-size:14px;margin:3px 0;cursor:pointer}
+.sidebar{width:235px;background:white;border-right:1px solid var(--line);padding:22px 15px;flex-shrink:0}
+.brand{display:flex;gap:10px;align-items:center;padding:5px 7px 28px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#398cff,#1554c8);color:white;display:grid;place-items:center;font-weight:bold;font-size:22px}
+.brand strong{font-size:14px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.nav-title{font-size:11px;color:#a1adbf;padding:12px}
+.nav{padding:12px;border-radius:10px;margin:3px 0;cursor:pointer;color:#66758b;font-size:14px}
 .nav:hover,.nav.active{background:var(--pale);color:var(--blue);font-weight:650}
-.nav span{font-size:18px;width:22px;text-align:center}
-.sidebar-bottom{margin-top:45px;background:#f1f6ff;padding:15px;border-radius:13px;font-size:12px;color:#6b7b94;line-height:1.7}
-.main{flex:1;min-width:0;padding:30px 38px;max-width:1600px;margin:auto;width:100%}
-.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}
-.top small{color:var(--muted)}h1{font-size:25px;margin:5px 0 0}
-.avatar{width:40px;height:40px;border-radius:50%;background:#dceaff;color:#236bd4;display:grid;place-items:center;font-weight:700}
-.welcome{background:linear-gradient(110deg,#2479ed,#5ba7ff);border-radius:19px;padding:27px 30px;color:white;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden}
-.welcome h2{font-size:22px;margin:0 0 9px}.welcome p{margin:0;color:#e5f1ff;font-size:13px}
-.welcome-mark{font-size:65px;opacity:.85}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 14px}
-.section-head h3{margin:0;font-size:17px}.section-head small{color:var(--muted)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}
-.stat-top{display:flex;justify-content:space-between;align-items:center;color:#78869b;font-size:12px}
-.stat-icon{width:35px;height:35px;border-radius:11px;background:#edf5ff;display:grid;place-items:center;font-size:18px}
-.stat-number{font-size:27px;font-weight:750;margin:13px 0 3px}.stat-note{font-size:11px;color:#9aa6b7}
-.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}
+.main{flex:1;min-width:0;padding:28px 32px;max-width:1500px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+h1{font-size:25px;margin:5px 0}.muted{color:var(--muted);font-size:12px}
+.avatar{background:#dceaff;color:#236bd4;border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+.welcome{background:linear-gradient(110deg,#2479ed,#5ba7ff);border-radius:17px;padding:27px;color:white;margin-bottom:25px}
+.welcome h2{margin:0 0 8px;font-size:21px}.welcome p{margin:0;font-size:13px;color:#e5f1ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:15px 0 25px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+.stat-label{font-size:12px;color:var(--muted)}.number{font-size:27px;font-weight:750;margin-top:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}
+.section-head h3{font-size:17px;margin:0}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.quick{border:1px solid var(--line);border-radius:13px;padding:17px 12px;cursor:pointer;background:white;text-align:left;color:var(--ink)}
-.quick:hover{border-color:#8bbaff;background:#f8fbff;transform:translateY(-2px)}
-.quick b{display:block;font-size:13px;margin:10px 0 5px}.quick small{font-size:11px;color:var(--muted)}
-.quick .qicon{font-size:23px}
-.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #f0f3f8;font-size:13px}
-.task:last-child{border:0}.dot{width:9px;height:9px;background:#4c96f5;border-radius:50%;flex-shrink:0}
-.task small{display:block;color:var(--muted);margin-top:4px;font-size:11px}
-.tag{margin-left:auto;padding:4px 8px;background:#edf5ff;color:#3678d7;border-radius:7px;font-size:10px;white-space:nowrap}
-.table{width:100%;border-collapse:collapse;font-size:12px}.table th{text-align:left;color:#98a4b5;font-weight:500;padding:12px 8px;border-bottom:1px solid var(--line)}.table td{padding:14px 8px;border-bottom:1px solid #f1f4f8}.status{color:#248c69;background:#e9f8f1;padding:4px 8px;border-radius:7px}
-.footer{text-align:center;color:#a5afbd;font-size:11px;padding:30px 0}
-.mobile-menu{display:none}
-@media(max-width:900px){.sidebar{width:205px}.main{padding:25px 22px}.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:12px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:3px 5px 10px}.sidebar .nav-title,.sidebar-bottom{display:none}.sidebar nav{display:flex;overflow-x:auto;gap:4px}.nav{white-space:nowrap;padding:9px;font-size:12px}.nav span{font-size:15px}.main{padding:20px 15px}.top{margin-bottom:18px}.welcome{padding:22px}.welcome-mark{font-size:43px}.welcome h2{font-size:19px}.content-grid{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}}
+.quick{background:white;border:1px solid var(--line);border-radius:13px;padding:18px;text-align:left;cursor:pointer;color:var(--ink)}
+.quick:hover{border-color:#8bbaff;background:#f8fbff}
+.quick b{display:block;margin:9px 0 5px}.quick small{color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select,textarea{font:inherit;border:1px solid #dce4ef;border-radius:9px;padding:11px 12px;background:white;color:var(--ink);min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid #c5dcff;border-color:var(--blue)}
+.search{flex:1;min-width:180px}
+.btn{border:0;border-radius:9px;padding:11px 17px;background:var(--blue);color:white;cursor:pointer;font-weight:600}
+.btn:hover{background:#155fc8}.btn.light{background:var(--pale);color:var(--blue)}.btn.danger{background:#fff0f0;color:#d44}
+.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}
+th,td{text-align:left;padding:14px 13px;border-bottom:1px solid #edf1f6}
+th{color:var(--muted);font-weight:500;background:#fafcff}
+tr:last-child td{border-bottom:0}
+.pill{background:#e9f8f1;color:#248c69;padding:4px 8px;border-radius:7px;font-size:11px}
+.actions{display:flex;gap:7px}
+.empty{text-align:center;padding:38px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.field label{display:block;font-size:12px;color:#66758b;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%}
+.field.full{grid-column:1/-1}
+.modal{display:none;position:fixed;inset:0;background:#14243b88;z-index:5;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-box{background:white;border-radius:16px;padding:23px;width:min(560px,100%);max-height:90vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-head h3{margin:0}.close{border:0;background:#f0f3f8;border-radius:8px;padding:7px 11px;cursor:pointer}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
+.footer{text-align:center;color:#a5afbd;font-size:11px;padding:30px}
+@media(max-width:850px){.sidebar{width:190px}.main{padding:22px 18px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.layout{display:block}.sidebar{width:100%;padding:10px}.brand{padding-bottom:10px}.nav-title{display:none}.nav-list{display:flex;overflow-x:auto}.nav{white-space:nowrap;padding:9px;font-size:12px}.main{padding:18px 13px}.quick-grid{grid-template-columns:repeat(2,1fr)}.stats{gap:9px}.card{padding:13px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
 </head>
 <body>
 <div class="layout">
 <aside class="sidebar">
-  <div class="brand"><div class="logo">E</div><div><strong>English Teaching</strong><small>STUDIO · 教学智能工作台</small></div></div>
-  <div class="nav-title">工作空间 WORKSPACE</div>
-  <nav>
-    <div class="nav active" onclick="showPage('工作台总览',this)"><span>⌂</span>工作台总览</div>
-    <div class="nav" onclick="showPage('学生管理',this)"><span>♙</span>学生管理</div>
-    <div class="nav" onclick="showPage('入学测评',this)"><span>▤</span>入学测评</div>
-    <div class="nav" onclick="showPage('学情分析',this)"><span>◉</span>学情分析</div>
-    <div class="nav" onclick="showPage('AI专项练习',this)"><span>✧</span>AI专项练习</div>
-    <div class="nav" onclick="showPage('错题与知识库',this)"><span>▧</span>错题与知识库</div>
-    <div class="nav" onclick="showPage('教学计划',this)"><span>▦</span>教学计划</div>
-    <div class="nav" onclick="showPage('家长反馈中心',this)"><span>♡</span>家长反馈中心</div>
-  </nav>
-  <div class="nav-title">个人设置</div>
-  <div class="nav" onclick="showPage('系统设置',this)"><span>⚙</span>系统设置</div>
-  <div class="sidebar-bottom">💡 <b>教学灵感随身记</b><br>让每一次诊断更精准，让每一份努力都被看见。</div>
+ <div class="brand"><div class="logo">E</div><div><strong>English Teaching</strong><small>STUDIO · 教学智能工作台</small></div></div>
+ <div class="nav-title">工作空间 WORKSPACE</div>
+ <nav class="nav-list">
+  <div class="nav active" data-page="工作台总览" onclick="showPage('工作台总览',this)">⌂ 工作台总览</div>
+  <div class="nav" data-page="学生管理" onclick="showPage('学生管理',this)">♙ 学生管理</div>
+  <div class="nav" data-page="入学测评" onclick="showPage('入学测评',this)">▤ 入学测评</div>
+  <div class="nav" data-page="学情分析" onclick="showPage('学情分析',this)">◉ 学情分析</div>
+  <div class="nav" data-page="AI专项练习" onclick="showPage('AI专项练习',this)">✧ AI专项练习</div>
+  <div class="nav" data-page="错题与知识库" onclick="showPage('错题与知识库',this)">▧ 错题与知识库</div>
+  <div class="nav" data-page="教学计划" onclick="showPage('教学计划',this)">▦ 教学计划</div>
+  <div class="nav" data-page="家长反馈中心" onclick="showPage('家长反馈中心',this)">♡ 家长反馈中心</div>
+ </nav>
+ <div class="nav-title">个人设置</div>
+ <div class="nav" onclick="showPage('系统设置',this)">⚙ 系统设置</div>
 </aside>
 <main class="main">
-  <header class="top"><div><small>MONDAY · YOUR TEACHING SPACE</small><h1 id="pageTitle">工作台总览</h1></div><div class="avatar">T</div></header>
-  <section class="welcome"><div><h2>让英语教学更精准、更高效 ✨</h2><p>欢迎来到你的专属英语教学工作台。今天也一起进步吧！</p></div><div class="welcome-mark">📚</div></section>
-  <div class="section-head"><h3>教学数据概览</h3><small>演示数据 · 后续可接入真实数据</small></div>
-  <section class="stats">
-    <div class="card"><div class="stat-top">在读学生 <span class="stat-icon">👩‍🎓</span></div><div class="stat-number">12</div><div class="stat-note">持续陪伴每一位学生</div></div>
-    <div class="card"><div class="stat-top">本月测评 <span class="stat-icon">📝</span></div><div class="stat-number">08</div><div class="stat-note">记录阶段学习表现</div></div>
-    <div class="card"><div class="stat-top">待整理错题 <span class="stat-icon">📌</span></div><div class="stat-number">36</div><div class="stat-note">让薄弱知识点清晰可见</div></div>
-    <div class="card"><div class="stat-top">待发送反馈 <span class="stat-icon">💌</span></div><div class="stat-number">03</div><div class="stat-note">及时向家长同步学习情况</div></div>
-  </section>
-  <div class="section-head"><h3>常用教学工具</h3><small>QUICK ACCESS</small></div>
-  <section class="quick-grid">
-    <button class="quick" onclick="showPage('学生管理')"><span class="qicon">👥</span><b>学生档案</b><small>查看与管理学生信息</small></button>
-    <button class="quick" onclick="showPage('入学测评')"><span class="qicon">📋</span><b>测评分析</b><small>记录测评与能力诊断</small></button>
-    <button class="quick" onclick="showPage('AI专项练习')"><span class="qicon">✨</span><b>AI专项练习</b><small>生成个性化训练内容</small></button>
-    <button class="quick" onclick="showPage('错题与知识库')"><span class="qicon">📚</span><b>错题知识库</b><small>整理错题与重点句型</small></button>
-    <button class="quick" onclick="showPage('教学计划')"><span class="qicon">🗓️</span><b>教学计划</b><small>安排课程与学习目标</small></button>
-    <button class="quick" onclick="showPage('家长反馈中心')"><span class="qicon">💬</span><b>家长反馈</b><small>生成阶段学习报告</small></button>
-  </section>
-  <div class="section-head"><h3>近期教学动态</h3><small>RECENT ACTIVITY</small></div>
-  <section class="content-grid">
-    <div class="card">
-      <div class="task"><span class="dot"></span><div>完成一份阶段测评分析<small>示例学生 · 初中英语</small></div><span class="tag">已完成</span></div>
-      <div class="task"><span class="dot"></span><div>整理高频语法错题<small>时态与宾语从句</small></div><span class="tag">待整理</span></div>
-      <div class="task"><span class="dot"></span><div>准备本周阅读专项练习<small>阅读理解 · 细节题</small></div><span class="tag">计划中</span></div>
-    </div>
-    <div class="card"><b style="font-size:14px">今日教学提醒</b><div class="task"><span class="dot"></span><div>复习上周重点句型<small>巩固表达与灵活运用</small></div></div><div class="task"><span class="dot"></span><div>更新学生学习记录<small>保持成长轨迹完整</small></div></div></div>
-  </section>
-  <div class="section-head"><h3>学生学习记录（演示）</h3><small>STUDENT OVERVIEW</small></div>
-  <div class="card" style="overflow-x:auto"><table class="table"><thead><tr><th>学生</th><th>年级</th><th>近期重点</th><th>学习状态</th></tr></thead><tbody><tr><td>学生 A</td><td>初二</td><td>阅读理解</td><td><span class="status">学习中</span></td></tr><tr><td>学生 B</td><td>初三</td><td>语法与写作</td><td><span class="status">学习中</span></td></tr><tr><td>学生 C</td><td>高一</td><td>词汇积累</td><td><span class="status">学习中</span></td></tr></tbody></table></div>
-  <div class="footer">ENGLISH TEACHING STUDIO · 让教学有迹可循，让成长看得见</div>
+ <header class="top"><div><div class="muted">MY TEACHING SPACE</div><h1 id="pageTitle">工作台总览</h1></div><div class="avatar">T</div></header>
+ <div id="content"></div>
+ <div class="footer">ENGLISH TEACHING STUDIO · 让教学有迹可循，让成长看得见</div>
 </main>
 </div>
+
+<div class="modal" id="studentModal">
+ <div class="modal-box">
+  <div class="modal-head"><h3 id="modalTitle">新增学生档案</h3><button class="close" onclick="closeModal()">关闭</button></div>
+  <form id="studentForm">
+   <div class="form-grid">
+    <div class="field"><label>学生姓名 *</label><input id="sName" required placeholder="请输入姓名"></div>
+    <div class="field"><label>年级 *</label><select id="sGrade" required><option value="">请选择年级</option><option>小学六年级</option><option>初一</option><option>初二</option><option>初三</option><option>高一</option><option>高二</option><option>高三</option><option>其他</option></select></div>
+    <div class="field"><label>联系方式（可选）</label><input id="sContact" placeholder="家长联系方式或备注"></div>
+    <div class="field"><label>学习状态</label><select id="sStatus"><option>学习中</option><option>待开始</option><option>已暂停</option></select></div>
+    <div class="field full"><label>学习目标与薄弱点</label><textarea id="sGoal" rows="3" placeholder="例如：加强阅读理解、时态和英语写作"></textarea></div>
+   </div>
+   <div class="modal-actions"><button type="button" class="btn light" onclick="closeModal()">取消</button><button class="btn" type="submit">保存档案</button></div>
+  </form>
+ </div>
+</div>
+
 <script>
-function showPage(name,el){
- document.getElementById('pageTitle').textContent=name;
- document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
- if(el)el.classList.add('active');
- else document.querySelectorAll('.nav').forEach(n=>{if(n.textContent.trim()===name)n.classList.add('active')});
+const KEY='ets_students_v1';
+let students=JSON.parse(localStorage.getItem(KEY)||'[]');
+let editingId=null;
+let currentPage='工作台总览';
+
+function saveStudents(){localStorage.setItem(KEY,JSON.stringify(students))}
+function showPage(page,el){
+ currentPage=page;
+ document.getElementById('pageTitle').textContent=page;
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+ renderPage();
  window.scrollTo({top:0,behavior:'smooth'});
 }
+function renderPage(){
+ const area=document.getElementById('content');
+ if(currentPage==='学生管理'){renderStudents();return}
+ if(currentPage==='工作台总览'){
+ area.innerHTML=`
+ <section class="welcome"><h2>让英语教学更精准、更高效 ✨</h2><p>欢迎来到你的专属英语教学工作台。今天也一起进步吧！</p></section>
+ <div class="section-head"><h3>教学数据概览</h3><span class="muted">当前浏览器保存的数据</span></div>
+ <section class="stats">
+ <div class="card"><div class="stat-label">学生档案</div><div class="number">${students.length}</div></div>
+ <div class="card"><div class="stat-label">本月测评</div><div class="number">0</div></div>
+ <div class="card"><div class="stat-label">待整理错题</div><div class="number">0</div></div>
+ <div class="card"><div class="stat-label">待发送反馈</div><div class="number">0</div></div>
+ </section>
+ <div class="section-head"><h3>常用教学工具</h3><span class="muted">QUICK ACCESS</span></div>
+ <section class="quick-grid">
+ <button class="quick" onclick="showPage('学生管理')">👥<b>学生档案</b><small>新增与管理学生信息</small></button>
+ <button class="quick" onclick="showPage('入学测评')">📋<b>测评分析</b><small>记录测评与能力诊断</small></button>
+ <button class="quick" onclick="showPage('AI专项练习')">✨<b>AI专项练习</b><small>生成个性化训练内容</small></button>
+ <button class="quick" onclick="showPage('错题与知识库')">📚<b>错题知识库</b><small>整理错题与重点句型</small></button>
+ <button class="quick" onclick="showPage('教学计划')">🗓️<b>教学计划</b><small>安排课程与学习目标</small></button>
+ <button class="quick" onclick="showPage('家长反馈中心')">💬<b>家长反馈</b><small>生成阶段学习报告</small></button>
+ </section>`;
+ return;
+ }
+ area.innerHTML=`<section class="card"><h3>${currentPage}</h3><p class="muted">这个模块将在后续开发阶段开放。我们会逐步把它变成真正可用的教学工具。</p><button class="btn light" onclick="showPage('工作台总览')">返回工作台</button></section>`;
+}
+function renderStudents(){
+ const q=(document.getElementById('studentSearch')?.value||'').trim().toLowerCase();
+ const filtered=students.filter(s=>(s.name+s.grade+s.goal).toLowerCase().includes(q));
+ document.getElementById('content').innerHTML=`
+ <div class="section-head"><h3>学生档案</h3><span class="muted">共 ${students.length} 位学生</span></div>
+ <div class="toolbar"><input class="search" id="studentSearch" placeholder="搜索学生姓名、年级或学习目标" value="${escapeHTML(q)}" oninput="renderStudentTable()"><button class="btn" onclick="openModal()">＋ 新增学生</button></div>
+ <div class="table-wrap" id="studentTable">${studentTable(filtered)}</div>
+ <p class="muted">提示：当前档案只保存在这台设备的浏览器中。清除浏览器数据可能导致记录丢失。</p>`;
+}
+function renderStudentTable(){
+ const q=(document.getElementById('studentSearch')?.value||'').trim().toLowerCase();
+ const filtered=students.filter(s=>(s.name+s.grade+s.goal).toLowerCase().includes(q));
+ document.getElementById('studentTable').innerHTML=studentTable(filtered);
+}
+function studentTable(list){
+ if(!list.length)return '<div class="empty">还没有学生档案，点击“新增学生”开始建立第一份档案。</div>';
+ return `<table><thead><tr><th>学生姓名</th><th>年级</th><th>学习状态</th><th>学习目标与薄弱点</th><th>操作</th></tr></thead><tbody>
+ ${list.map(s=>`<tr><td><b>${escapeHTML(s.name)}</b></td><td>${escapeHTML(s.grade)}</td><td><span class="pill">${escapeHTML(s.status)}</span></td><td>${escapeHTML(s.goal||'暂未填写')}</td><td><div class="actions"><button class="btn light" onclick="editStudent('${s.id}')">编辑</button><button class="btn danger" onclick="deleteStudent('${s.id}')">删除</button></div></td></tr>`).join('')}
+ </tbody></table>`;
+}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openModal(student){
+ editingId=student?.id||null;
+ document.getElementById('modalTitle').textContent=student?'编辑学生档案':'新增学生档案';
+ document.getElementById('sName').value=student?.name||'';
+ document.getElementById('sGrade').value=student?.grade||'';
+ document.getElementById('sContact').value=student?.contact||'';
+ document.getElementById('sStatus').value=student?.status||'学习中';
+ document.getElementById('sGoal').value=student?.goal||'';
+ document.getElementById('studentModal').classList.add('show');
+}
+function closeModal(){document.getElementById('studentModal').classList.remove('show')}
+function editStudent(id){const s=students.find(x=>x.id===id);if(s)openModal(s)}
+function deleteStudent(id){
+ const s=students.find(x=>x.id===id);
+ if(!s||!confirm('确定删除学生档案“'+s.name+'”吗？'))return;
+ students=students.filter(x=>x.id!==id);saveStudents();renderStudents();
+}
+document.getElementById('studentForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const data={id:editingId||String(Date.now()),name:document.getElementById('sName').value.trim(),grade:document.getElementById('sGrade').value,contact:document.getElementById('sContact').value.trim(),status:document.getElementById('sStatus').value,goal:document.getElementById('sGoal').value.trim()};
+ if(editingId)students=students.map(s=>s.id===editingId?data:s);else students.push(data);
+ saveStudents();closeModal();renderStudents();
+});
+renderPage();
 </script>
 </body>
 </html>
